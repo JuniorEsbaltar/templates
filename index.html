@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Stratega - Selecione o Template</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #0f172a;
+            color: white;
+            margin: 0;
+            padding: 40px;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .templates-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        .template-card {
+            background: rgba(255,255,255,0.1);
+            padding: 30px;
+            border-radius: 12px;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+        .template-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255,255,255,0.15);
+        }
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            background: #c4a059;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Templates Disponíveis</h1>
+        <p>Selecione um dos templates abaixo para visualizar:</p>
+        
+        <div class="templates-grid">
+            <div class="template-card">
+                <h3>Template 1</h3>
+                <a href="modelo1.html" class="btn">Visualizar</a>
+            </div>
+            
+            <div class="template-card">
+                <h3>Template 2</h3>
+                <a href="modelo2.html" class="btn">Visualizar</a>
+            </div>
+
+            <div class="template-card">
+                <h3>Template 3</h3>
+                <a href="modelo3.html" class="btn">Visualizar</a>
+            </div>
+
+            <div class="template-card">
+                <h3>Template 4</h3>
+                <a href="modelo4.html" class="btn">Visualizar</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STRATEGA | Advisory Global</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- VARIÁVEIS DE DESIGN (Quiet Luxury Palette) --- */
+        :root {
+            --bg-dark: #121212;       /* Preto quase total, mais suave que #000 */
+            --bg-light: #fafafa;      /* Off-white, menos duro que o branco puro */
+            --text-dark: #1a1a1a;     /* Cor de texto principal */
+            --text-muted: #666666;    /* Texto secundário cinza elegante */
+            --text-light: #e0e0e0;    /* Texto claro sobre fundos escuros */
+            --accent-subtle: #8c8c8c; /* Um cinza médio para detalhes finos */
+            
+            --font-serif: 'Playfair Display', serif;
+            --font-sans: 'Inter', sans-serif;
+            
+            --container-width: 1140px;
+            --section-spacing: 140px; /* Espaçamento generoso é chave para o luxo */
+        }
+
+        /* --- RESET E BASE --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: var(--font-sans);
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.7;
+            font-weight: 300; /* Peso de fonte mais leve para elegância */
+        }
+
+        h1, h2, h3, h4 {
+            font-family: var(--font-serif);
+            font-weight: 400; /* Títulos não precisam ser negrito pesado */
+            color: var(--text-dark);
+            letter-spacing: -0.02em;
+        }
+
+        h1 { font-size: 3.5rem; line-height: 1.1; }
+        h2 { font-size: 2.8rem; margin-bottom: 1.5rem; }
+        p.lead { font-size: 1.15rem; color: var(--text-muted); font-weight: 300; }
+
+        a { text-decoration: none; color: inherit; transition: all 0.3s ease; }
+        ul { list-style: none; }
+        img { max-width: 100%; display: block; }
+
+        .container {
+            max-width: var(--container-width);
+            margin: 0 auto;
+            padding: 0 25px;
+        }
+
+        /* --- COMPONENTES DE BOTÃO (Minimalistas) --- */
+        .btn {
+            display: inline-block;
+            padding: 15px 35px;
+            font-family: var(--font-sans);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 500;
+            transition: all 0.4s ease;
+            border: 1px solid currentColor;
+            background: transparent;
+            cursor: pointer;
+        }
+
+        .btn-dark {
+            color: var(--text-dark);
+            border-color: var(--text-dark);
+        }
+        .btn-dark:hover {
+            background: var(--text-dark);
+            color: var(--bg-light);
+        }
+
+        .btn-light {
+            color: var(--text-light);
+            border-color: rgba(255,255,255,0.3);
+        }
+        .btn-light:hover {
+            background: var(--bg-light);
+            color: var(--text-dark);
+            border-color: var(--bg-light);
+        }
+
+        /* --- HEADER (Transparente e Sutil) --- */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 25px 0;
+            transition: all 0.4s ease;
+            background: transparent;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        header.scrolled {
+            background: var(--bg-dark);
+            padding: 15px 0;
+        }
+
+        .nav-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: var(--font-serif);
+            font-size: 1.5rem;
+            letter-spacing: 3px;
+            color: var(--text-light);
+            font-weight: 500;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 50px;
+        }
+
+        .nav-link {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: rgba(255,255,255,0.7);
+            font-weight: 400;
+            position: relative;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 1px;
+            bottom: -5px;
+            left: 0;
+            background-color: var(--text-light);
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover { color: var(--text-light); }
+        .nav-link:hover::after { width: 100%; }
+
+        /* --- HERO SECTION (Imponente e Moody) --- */
+        .hero {
+            height: 100vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            background-color: var(--bg-dark);
+            overflow: hidden;
+        }
+
+        /* Imagem de fundo B&W atmosférica */
+        .hero-bg {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            /* Imagem abstrata de arquitetura/estrutura */
+            background: url('https://images.unsplash.com/photo-1497366216548-37526070297c?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80') no-repeat center center/cover;
+            filter: grayscale(100%) brightness(0.5) contrast(1.1);
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            color: var(--text-light);
+        }
+
+        .hero-subtitle {
+            display: block;
+            font-family: var(--font-sans);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-size: 0.85rem;
+            margin-bottom: 30px;
+            color: rgba(255,255,255,0.6);
+        }
+
+        .hero h1 {
+            color: var(--text-light);
+            margin-bottom: 40px;
+            font-weight: 400;
+        }
+
+        /* --- SECTION: THE PHILOSOPHY (Split Screen Editorial) --- */
+        .split-section {
+            display: flex;
+            min-height: 80vh;
+        }
+
+        .split-text {
+            flex: 1;
+            padding: var(--section-spacing) 8%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            background-color: var(--bg-light);
+        }
+
+        .split-image {
+            flex: 1;
+            /* Imagem que sugere visão/horizonte */
+            background: url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80') center center/cover;
+            filter: grayscale(100%);
+        }
+
+        .philosophy-list {
+            margin-top: 50px;
+            border-top: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .philosophy-item {
+            padding: 25px 0;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .philosophy-item h4 {
+            font-family: var(--font-sans);
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+        }
+
+        .philosophy-item p {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            max-width: 500px;
+        }
+
+        /* --- SECTION: EXPERTISE (Minimalist List) --- */
+        .expertise-section {
+            padding: var(--section-spacing) 0;
+            background-color: #f4f4f4; /* Um tom ligeiramente diferente do bg-light para contraste sutil */
+        }
+
+        .expertise-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 60px;
+            margin-top: 80px;
+        }
+
+        .expertise-item {
+            position: relative;
+            padding-left: 30px;
+            border-left: 1px solid var(--accent-subtle);
+        }
+
+        .expertise-item h3 {
+            font-family: var(--font-sans);
+            font-weight: 400;
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: var(--text-dark);
+        }
+
+        .expertise-item p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* --- CONTACT (Ultra-Minimalist & Dark) --- */
+        .contact-section {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            padding: var(--section-spacing) 0;
+            text-align: center;
+        }
+
+        .contact-section h2 {
+            color: var(--text-light);
+            font-size: 3rem;
+        }
+
+        .contact-lead {
+            max-width: 600px;
+            margin: 0 auto 60px;
+            color: rgba(255,255,255,0.6);
+            font-size: 1.1rem;
+            font-weight: 300;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background: #0a0a0a;
+            padding: 80px 0 30px;
+            color: rgba(255,255,255,0.4);
+            font-size: 0.8rem;
+        }
+
+        .footer-flex {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+
+        .footer-col h5 {
+            color: var(--text-light);
+            font-family: var(--font-sans);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 25px;
+            font-weight: 500;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 15px;
+        }
+
+        .footer-col ul li a:hover { color: var(--text-light); }
+
+        /* --- RESPONSIVIDADE --- */
+        @media (max-width: 992px) {
+            .split-section { flex-direction: column; }
+            .split-image { min-height: 400px; }
+            .split-text { padding: 80px 25px; }
+            h1 { font-size: 2.8rem; }
+            h2 { font-size: 2.2rem; }
+            
+            .nav-menu {
+                display: none; /* Simplificação para mobile neste exemplo */
+            }
+            /* Adicionaria um menu hambúrguer aqui em um projeto real */
+        }
+    </style>
+</head>
+<body>
+
+    <header id="header">
+        <div class="container nav-flex">
+            <a href="#" class="logo">STRATEGA.</a>
+            <nav>
+                <ul class="nav-menu">
+                    <li><a href="#philosophy" class="nav-link">A Abordagem</a></li>
+                    <li><a href="#expertise" class="nav-link">Expertise</a></li>
+                    <li><a href="#contact" class="nav-link">Contato Privado</a></li>
+                </ul>
+                </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-bg"></div>
+        <div class="container hero-content">
+            <span class="hero-subtitle">Global Advisory & Strategic Partnerships</span>
+            <h1>Arquitetos de valor duradouro para líderes e organizações visionárias.</h1>
+            <a href="#philosophy" class="btn btn-light">Conheça nossa visão</a>
+        </div>
+    </section>
+
+    <section id="philosophy" class="split-section">
+        <div class="split-text">
+            <h2>Além da consultoria tradicional.</h2>
+            <p class="lead">Navegamos a complexidade com uma abordagem baseada em princípios fundamentais, não em tendências passageiras.</p>
+            
+            <div class="philosophy-list">
+                <div class="philosophy-item">
+                    <h4>Visão Geracional</h4>
+                    <p>Estratégias desenhadas para sustentabilidade a longo prazo, transcendendo ciclos econômicos imediatos.</p>
+                </div>
+                <div class="philosophy-item">
+                    <h4>Parceria Fiduciária</h4>
+                    <p>Atuamos com o mesmo nível de comprometimento e discrição de um sócio majoritário.</p>
+                </div>
+                <div class="philosophy-item">
+                    <h4>Rigor Analítico</h4>
+                    <p>Decisões baseadas em dados profundos, destilados em insights claros e acionáveis.</p>
+                </div>
+            </div>
+        </div>
+        <div class="split-image"></div>
+    </section>
+
+    <section id="expertise" class="expertise-section">
+        <div class="container">
+            <div style="max-width: 700px;">
+                <h2>Áreas de Atuação.</h2>
+                <p class="lead">Intervenções estratégicas de alto nível onde o impacto é crítico.</p>
+            </div>
+            
+            <div class="expertise-grid">
+                <div class="expertise-item">
+                    <h3>Estratégia Corporativa & M&A</h3>
+                    <p>Redefinição de portfólio, fusões, aquisições e desinvestimentos para maximização de valor ao acionista.</p>
+                </div>
+                <div class="expertise-item">
+                    <h3>Governança & Sucessão</h3>
+                    <p>Estruturação de boards, planejamento sucessório familiar e profissionalização de gestão.</p>
+                </div>
+                <div class="expertise-item">
+                    <h3>Expansão Global & Novos Mercados</h3>
+                    <p>Navegação regulatória, análise cultural e estratégia de entrada em geografias complexas.</p>
+                </div>
+                <div class="expertise-item">
+                    <h3>Transformação de Capital</h3>
+                    <p>Otimização da estrutura de capital, captação de recursos e reestruturação financeira.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact-section">
+        <div class="container">
+            <h2>Diálogo Exclusivo.</h2>
+            <p class="contact-lead">Engajamentos com a Stratega iniciam-se através de uma consulta privada para avaliar o alinhamento estratégico.</p>
+            
+            <a href="https://wa.me/seunumero" class="btn btn-light" style="margin-right: 20px;">
+                <i class="fab fa-whatsapp" style="margin-right: 10px;"></i> Iniciar Conversa
+            </a>
+            <div style="margin-top: 30px; font-size: 0.9rem; color: rgba(255,255,255,0.5);">
+                Ou envie uma solicitação formal para <a href="mailto:advisory@stratega.com" style="text-decoration: underline;">advisory@stratega.com</a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-flex">
+                <div class="footer-col" style="flex: 2; min-width: 300px;">
+                    <a href="#" class="logo" style="color: var(--text-light); font-size: 1.2rem;">STRATEGA.</a>
+                    <p style="margin-top: 20px; max-width: 400px;">
+                        Advisory global independente focado em resolver os desafios mais críticos de capital, estratégia e governança.
+                    </p>
+                </div>
+                <div class="footer-col">
+                    <h5>Escritórios</h5>
+                    <ul>
+                        <li>São Paulo</li>
+                        <li>New York</li>
+                        <li>London</li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h5>Legal</h5>
+                    <ul>
+                        <li><a href="#">Termos de Engajamento</a></li>
+                        <li><a href="#">Privacidade & Compliance</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div style="border-top: 1px solid rgba(255,255,255,0.1); padding-top: 30px;">
+                <p>&copy; 2023 Stratega Global Advisory. Todos os direitos reservados. Material confidencial.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Script simples para mudar o header ao rolar a página
+        window.addEventListener('scroll', function() {
+            const header = document.getElementById('header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+    </script>
+
+</body>
+</html>
